@@ -7,7 +7,7 @@ Agente de IA que analiza un repositorio de Git. Le pasás la URL y devuelve un r
 1. Clona el repositorio en una carpeta temporal.
 2. El modelo (`llama-3.3-70b-versatile`, en Groq) decide qué explorar con dos herramientas:
    - `listar_archivos`: devuelve los archivos del repositorio.
-   - `leer_archivo`: devuelve el contenido de un archivo.
+   - `leer_archivo`: devuelve el contenido de un archivo del repositorio. Las rutas que quedan fuera de la carpeta clonada se rechazan.
 3. El programa ejecuta cada herramienta y le devuelve el resultado, hasta que el modelo escribe el reporte.
 
 ## Requisitos
@@ -30,4 +30,3 @@ El programa pide la URL del repositorio.
 ## Limitaciones
 
 - Lista como máximo 50 archivos y lee los primeros 3000 caracteres de cada uno.
-- No restringe las rutas que puede leer el modelo, así que conviene usarlo solo con repositorios de confianza.

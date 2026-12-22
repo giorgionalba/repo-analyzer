@@ -28,7 +28,10 @@ def listar_archivos(carpeta, max_archivos=50):
 
 def leer_archivo(carpeta, path):
     try:
-        full_path = carpeta + path
+        base = os.path.realpath(carpeta)
+        full_path = os.path.realpath(os.path.join(base, path.lstrip('/')))
+        if os.path.commonpath([base, full_path]) != base:
+            return "Error leyendo archivo: la ruta está fuera del repositorio"
         with open(full_path, 'r', encoding='utf-8', errors='ignore') as f:
             contenido = f.read(3000)
         return contenido
